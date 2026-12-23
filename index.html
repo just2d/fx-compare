@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>美元购汇比价 · 招行与汇丰</title>
+<title>汇丰开户现场指南 · 购汇比价与存款试算</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#152f2b;--tea:#00644d;--edge:#dce4dd;--muted:#546862;--lime:#dcfb97;--paper:#f4f5ef}
@@ -59,49 +59,163 @@ details p{margin:0 0 12px}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
 @media(max-width:365px){main{padding:14px 10px}.panel,.result{padding:13px}.grid{gap:10px}input{font-size:17px;padding-inline:6px}.money input{width:105px}.unit{font-size:11px}.bank{font-size:15px}h1{font-size:22px}}
 @media(min-width:720px){main{padding-top:5vh}.panel,.result{padding:22px}}
-</style>
-</head>
-<body>
-<main>
-<header><div><div class="eyebrow">CNY &nbsp;→&nbsp; USD</div><h1>美元购汇比价</h1></div><button type="button" id="reset">重置</button></header>
-<section class="panel" aria-label="购汇条件">
-<div class="row"><label for="amount">买入金额</label><div class="money"><input inputmode="decimal" id="amount" value="50000" maxlength="14" autocomplete="off"><b>USD</b></div></div>
-<div class="tools"><span>填银行的美元现汇卖出价</span><button id="example" type="button">填入示例</button></div>
-<div class="grid">
-<div>
-<label class="bank" for="cmb"><span aria-hidden="true" class="mark">A</span>招商银行</label>
-<input id="cmb" inputmode="decimal" placeholder="如 672.30" maxlength="22" autocomplete="off" aria-describedby="ua">
-<span class="unit" id="ua">每 1 或 100 美元</span>
-<label class="fee" for="ca">招行转入总费用（元）</label><input class="cost" id="ca" value="160" inputmode="decimal" maxlength="12" autocomplete="off">
-</div>
-<div class="bankB">
-<label class="bank" for="hsbc"><span aria-hidden="true" class="mark">B</span>汇丰中国</label>
-<input id="hsbc" inputmode="decimal" placeholder="如 6.7350" maxlength="22" autocomplete="off" aria-describedby="ub">
-<span class="unit" id="ub">每 1 或 100 美元</span>
-<label class="fee" for="cb">汇丰直购费用（元）</label><input class="cost" id="cb" value="0" inputmode="decimal" maxlength="12" autocomplete="off">
-</div></div>
-<p class="note">费用预填值仅为示例，请按实际收费修改。无费用填 0。</p>
-</section>
-<section class="result" role="status" aria-live="polite" aria-atomic="true">
-<div class="resultline"><span id="heading">含费用总成本</span><span id="mode" class="tag">人民币 CNY</span></div>
-<div id="best">输入两家报价，自动比价</div>
-<div class="grid prices"><div><span>招行购汇后转入</span><strong id="pa">—</strong></div><div><span>汇丰直接购汇</span><strong id="pb">—</strong></div></div>
-<p id="guide">可直接输入 6.72 或 672，系统会自动统一为每美元的人民币价格。</p>
-</section>
-<details><summary>怎么算？如何向汇丰询价？</summary>
-<p>用同一时刻可成交的现汇卖出价。输入 1 到不足 20 的报价按每美元计算，100 到不足 2000 的报价按每 100 美元计算。换算后检查输入框下的单价。</p>
-<p>总成本 = 美元金额 × 每美元卖出价 + 该路径所有人民币费用。每家分别四舍五入到分，再比较差额。假设两种方式均能足额到账，定存利率和起息日相同。未计入利息差、活动奖励及到账延误。</p>
-<p>问汇丰“今天买这笔美元，卓越优惠后总共要付多少？如果从招行转入，能享受相同的定存优惠吗？” 汇率持平线仅供议价参考，成交以银行确认页为准。</p>
+html{scroll-padding-top:72px}
+main{max-width:650px;padding-top:18px}
+nav{display:flex;position:sticky;top:0;background:var(--paper);z-index:5;padding:7px 0;border-bottom:1px solid #dae1d9;margin-bottom:15px}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;padding:10px 0;border-radius:11px}
+nav a.on{background:#143e35;color:white}
+h2{font-size:21px;line-height:1.4;letter-spacing:-.3px;margin:0 0 13px}
+h3{font-size:16px;margin:16px 0 7px}
+p{margin:9px 0}
+.step{margin-bottom:18px}
+.who{color:var(--tea);font-size:13px;font-weight:600;letter-spacing:1px;display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.who span{border-radius:7px;background:#d8f0e7;padding:3px 8px;font-weight:700;letter-spacing:0}
+blockquote{margin:10px 0 13px;background:#ebf5ee;color:#174d3c;border-radius:4px 12px 12px 4px;border-left:3px solid #118765;padding:12px;font-size:16px;font-weight:550;line-height:1.6}
+.react{font-size:14px;color:#3c5650;line-height:1.65;margin:9px 0}
+.react b{color:var(--ink)}
+.jump{display:block;margin-top:14px;padding:12px;background:var(--ink);text-decoration:none;color:var(--lime);border-radius:12px;font-weight:600;text-align:center}
+.bankrow{display:grid;grid-template-columns:1fr 1.04fr;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:9px 0}
+.bankrow small{display:block;color:var(--muted);font-size:12px;font-weight:450;margin-top:3px}
+.unit{margin:3px 0 0;text-align:right}
+.bankrow input{text-align:right;padding:8px;font-size:18px}
+.special{color:var(--tea)}
+.special input{background:#f1fbf5;border-color:#65a991}
+.gap{margin:12px 0}
+.sub{font-size:13px;color:var(--muted)}
+.calc{font-size:14px;border-radius:12px;margin-top:13px;padding:12px;color:#184f3b;background:#eaf4ee;overflow-wrap:anywhere;white-space:pre-line;line-height:1.8}
+.calc strong{font-size:17px}
+.int{margin-top:12px}
+.int label{font-size:13px;font-weight:500}
+.int input{margin-top:5px;font-size:17px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge);font-size:14px;font-weight:450}
+.check input{appearance:auto;width:19px;height:19px;min-width:19px;margin:1px 0;accent-color:var(--tea)}
+.check:has(:checked){color:var(--muted);text-decoration:line-through}
+#ordinary{margin-top:8px;color:#d2e2da;font-size:13px}
+#ordinary:empty{display:none}
+#guide{line-height:1.65}
+#start{margin-bottom:20px}
+#fx .panel+.panel{margin-top:12px}
+a{color:var(--tea)}
+#mode{flex-shrink:0}
+.headlink{font-size:14px;color:#00644d;font-weight:600;text-decoration:none;white-space:nowrap}
+#reference{font-size:13px}
+#reset{margin-top:14px}
+@media(max-width:365px){.bankrow small{font-size:11px}.bankrow input{font-size:16px}.bankrow{gap:6px}nav a{font-size:13px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">12 / 24　·　到店手册</div><h1>汇丰开户现场指南</h1></div><a class="headlink" href="#fx">直接比价 ↓</a></header>
+<nav aria-label="办理阶段"><a href="#start" class="on">开户</a><a href="#fx">购汇</a><a href="#save">存款</a><a href="#fund">入金</a><a href="#away">境外</a><a href="#end">收尾</a></nav>
+<noscript>请开启 JavaScript 以便试算。</noscript>
+<section id="start" class="step panel">
+<div class="who"><span>01</span>先找开户客户经理</div>
+<h2>先问开户经理，钱先留在招行</h2>
+<blockquote>我想办内地卓越，尽快申请新加坡账户。今天办完开户，能先给我看买 5 万美元的卓越成交价，再决定怎么转钱吗？</blockquote>
+<p class="react"><b>能报价</b> → 打开招行 App 同时看价。请开户经理报价，或请他找能报实价的同事。</p>
+<p class="react"><b>必须先转足 50 万</b> → 问“优惠什么时候生效？能先按今天的优惠幅度给我试算吗？” 只有估价就先作参考，别为了看价先把钱转走。</p>
+<p class="react"><b>要做测评才能推荐产品</b> → 自己如实填，拿测评结果。请理财经理先报普通存款，基金、保险和结构性产品只拿资料。</p>
+<details><summary>签字前 · 新客礼、费用和授权</summary>
+<p>“开户前有必须先登记的活动吗？内地新客礼和新加坡奖励能叠加吗？年底按递交还是获批算？” 必须预登记就先登记留凭证。没确认的奖励暂按零算。</p>
+<p>若可能推迟入金，再问“今天开、节后才达标，几月开始收费，具体多少钱？” 有费用且今天开户无额外好处，可推迟开户。未讲清的扣款或认购授权先不签。</p>
 </details>
-<footer>手动报价 · 仅在本机计算 · 不上传或保存输入</footer>
-<noscript>请开启 JavaScript 以便自动计算。</noscript>
+<a href="#fx" class="jump">拿到报价，比较两条路径 ↓</a>
+</section>
+<section class="step" id="fx">
+<div class="panel">
+<div class="who"><span>02</span>开户客户经理 · 索取卓越实价</div>
+<h2>买同样多的美元，在哪家换？</h2>
+<div class="row"><label for="amount">买入金额</label><div class="money"><input inputmode="decimal" id="amount" value="50000" maxlength="14" autocomplete="off"><b>USD</b></div></div>
+<div class="tools"><span>12/24 · 现汇卖出价</span><button id="example" type="button">用 23 日价试算</button></div>
+<div class="bankrow"><label for="cmb">招商银行 · 24 日<small>12/23　672.275 / 百美元</small></label><div><input id="cmb" placeholder="填招行报价" aria-describedby="ua"><span class="unit" id="ua"></span></div></div>
+<div class="bankrow"><label for="hsbc">汇丰普通价 · 24 日<small>12/23　6.7352721 / 美元</small></label><div><input id="hsbc" placeholder="填汇丰牌价" aria-describedby="ub"><span class="unit" id="ub"></span></div></div>
+<div class="bankrow special"><label for="premier">汇丰卓越价 · 24 日<small>客户经理报实价后填</small></label><div><input id="premier" placeholder="可直接填优惠价" aria-describedby="up"><span class="unit" id="up"></span></div></div>
+<p class="note">优先用卓越报价和招行比，留空时用汇丰普通价。填每 1 或 100 美元对应的人民币。23 日为非同时参考价，24 日实价请现场填。</p>
+<div class="grid gap">
+<div><label class="fee" for="ca">招行转入总费用（元）</label><input class="cost" id="ca" value="160"></div>
+<div><label class="fee" for="cb">汇丰直购费用（元）</label><input class="cost" id="cb" value="0"></div>
+</div>
+<p class="note">160 元只是估算，非收费上限。按足额到账的全部费用改填，免费填 0。</p>
+</div>
+<div class="result" role="status" aria-live="polite">
+<div class="resultline"><span id="heading">含费用总成本</span><span id="mode" class="tag">人民币 CNY</span></div>
+<div id="best">输入报价，自动比价</div>
+<div class="grid prices"><div><span>招行购汇后转入</span><strong id="pa">—</strong></div><div><span id="hb">汇丰直接购汇</span><strong id="pb">—</strong></div></div>
+<div id="ordinary"></div><p id="guide"></p>
+</div>
+<details><summary>报价从哪里看？怎么算？</summary>
+<p>在两家银行选现汇、人民币换美元，看银行卖出价。不要填银行买入价或“1 人民币能换多少美元”。1 到不足 20 按每美元，100 到不足 2000 按每百美元。核对输入框下换算出的单价。</p>
+<p>含费成本 = 买入美元数 × 每美元报价 + 该路径全部费用。各自四舍五入到分再相减。持平价 = 招行单价 +（招行费用 − 汇丰费用）÷ 美元数。若两边存款条件不同，继续看 03。</p></details>
+</section>
+<section id="save" class="step panel">
+<div class="who"><span>03</span>转给理财经理 · 核对定存</div>
+<h2>换汇省的钱，会不会被利息差抵掉？</h2>
+<blockquote>我在汇丰直接买，或者在招行买好再同名转入，能做同一档三个月美元普通定存吗？年化 4.2% 今天还有吗？起息日一样吗？</blockquote>
+<p class="react"><b>完全一样</b> → 直接用 02 的结果。若汇丰持平或更省，跳过跨行问题，去 04 算达标。</p>
+<p class="react"><b>只有一种享受优惠</b> → 请经理报两种实际年利率，填下方比较。若要搭售、资金来源不符或产品有风险，先拿细则，别当普通定存算。</p>
+<details id="diff"><summary>利率不同 · 算利息能否补回汇差</summary>
+<div class="grid int"><label>招行转入后年化 %<input id="ra" placeholder="实际年利率"></label><label>汇丰直购后年化 %<input id="rb" placeholder="实际年利率"></label>
+<label>期限（月）<input id="months" value="3"></label><label>利息折算价（元/美元）<input id="value" placeholder="如 6.70"></label></div>
+<div class="calc" id="net"></div>
+<p class="note">两笔都存汇丰，按相同期限单利估算。净差 = 购汇成本差 + 利息优势。未计税、延迟、活动和人民币余款利息差。起息日不同请银行按同一截止日算实际利息。</p>
+</details>
+<details id="wire"><summary>只有招行仍更省 · 核实汇路和晚到的影响</summary>
+<p><b>先问汇丰</b>　“请给我境内同名美元收款指引。美元如果 25 日才到，和今天人民币到齐相比，新加坡申请要推迟几天？会少拿哪项奖励或利率？”</p>
+<p><b>再问招行</b>　“汇到本人汇丰中国账户，费用能另外付人民币吗？两边合计扣多少、能足额到吗？今天最迟几点办，手机能办还是得去柜台？” 把核实后的费用改回 02。</p>
+<p>若只晚一天、没损失且能远程递交，约好回访再走招行。若明确损失比净节省还多，或错过必须线下办的手续，优先考虑汇丰。时效说不准，先保留购汇款。</p>
+</details>
+<details><summary>人民币余款怎么存？半年能拿多少？</summary>
+<p>“请比较全人民币、美元定存加人民币余款，分别给我半年净收益。人民币剩下这部分能存哪一档？第三个月取一部分会损失多少利息和奖励？”</p>
+<div class="grid int"><label>全人民币年化 %<input id="yuan"></label><label>余款人民币年化 %<input id="rest"></label><label>美元首三月年化 %<input id="first"></label><label>美元续三月年化 %<input id="next"></label><label>半年后美元折算价<input id="future" placeholder="元/美元"></label></div>
+<div class="calc" id="half"></div>
+<p class="note">使用第 04 步的本金与路径。按同一笔本金、单利、两季各三个月、不复投利息估算。若需换回人民币，用预计银行买入价。忽略税和奖励，续存利率、未来汇率均有不确定性。</p>
+</details>
+</section>
+<section id="fund" class="step panel">
+<div class="who"><span>04</span>回到开户客户经理 · 转账之前</div>
+<h2>换完美元，还差多少才能达标？</h2>
+<blockquote>按今天实际到账日和你们考核用的折算价，美元加人民币余款算多少？首月日均从哪天算，哪天能免费递交新加坡申请？</blockquote>
+<div class="grid int"><label>合计本金（元）<input id="capital" value="500000"></label><label>考核折算价（元/美元）<input id="trb" placeholder="请经理提供"></label></div>
+<div class="tools"><button id="fifty">试 50 万</button><button id="extra">试 51 万</button></div>
+<label class="fee" for="path">用哪条路径试算余款和达标金额</label>
+<select id="path"><option value="auto">按 02 含费较低的路径</option><option value="cmb">招行购汇转入</option><option value="hsbc">汇丰直接购汇</option></select>
+<div class="calc" id="balance"></div>
+<p class="note">按 50 万元门槛、费用从总本金扣除。仅算当日折算余额，不能代替月日均或银行资格审核。03 若改变选择，请手动切换路径。</p>
+<p class="react"><b>有缺口或刚好压线</b> → 请经理算应补多少。改本金或减少购汇金额重新算，别假定 51 万必然够。</p>
+<p class="react"><b>达标时间和报价都已确认</b> → 按下方路径办。还没确认就先不转，约好补答时间。</p>
+<div class="calc" id="route"></div>
+<details><summary>签定存之前再核对</summary>
+<p>核对普通存款名称、币种、额度、起息日、到期日、提前支取、续存方式。若先放人民币，确认节后再换是否仍算新资金、优惠何时截止。不要默认转入再转出也算新资金。</p>
+<p>请经理指出手机上日均查询入口和补足截止日。若海外账户未获批，转走资金是否有锁定期、月费或奖励追回？</p></details>
+</section>
+<section class="step panel" id="away">
+<div class="who"><span>05</span>开户客户经理 · 离店前</div>
+<h2>先办新加坡，再处理香港和美国</h2>
+<h3>新加坡 · 优先递交</h3>
+<blockquote>今天能免费正式递交吗？我接下来能否全程远程补件、回访和激活？</blockquote>
+<p class="react"><b>能办</b> → 要受理凭证、回访改约方式、实体卡寄送或领卡安排。<b>只做了转介</b> → 记下缺件、最早递交日、谁跟进。转介、递交、获批分开确认。</p>
+<h3>香港 · 能否节后见证</h3>
+<blockquote>能先递交，元旦后再找律师见证吗？最晚哪天交，能远程办吗？</blockquote>
+<p class="react"><b>时间够</b> → 拿律师资质要求、模板、收费和撤回条款。<b>时间不够或费用没讲清</b> → 节后再办，确认不影响新加坡。</p>
+<h3>三地免月费 · 美国要书面答复</h3>
+<blockquote>只维持内地合格卓越，港、新、美各由谁登记免月费，怎么确认生效？内地不达标后如何恢复？</blockquote>
+<p class="react">美国准备自行网申，核对英文姓名、地址、首份英文结单日期及卓越证明。请美方书面确认，新户期过后、美国当地条件未满足时，能否只凭内地达标持续免每月 50 美元。未确认前不按长期免费安排。</p>
+</section>
+<section id="end" class="step panel">
+<div class="who"><span>06</span>12 月 25 日 · 查缺补漏</div>
+<h2>只跟进没办完的事</h2>
+<label class="check"><input type="checkbox">核对实际到账、卓越状态及定存回执。在途先查进度，避免重复转账。</label>
+<label class="check"><input type="checkbox">还没交易就刷新两家报价，复核费用和利率。赶不上时确认延后是否有损失。</label>
+<label class="check"><input type="checkbox">检查手机银行登录、转账限额、购汇和存款入口。</label>
+<label class="check"><input type="checkbox">确认新加坡回访、香港补件、美国答复的期限和联系人。</label>
+<details><summary>节后再看 · 投资产品只带资料</summary><p>索要风险测评、产品代码及费率表。问清购汇资金适用范围、收益和本金保障、提前退出损失、卓越按本金还是市值计入、美债是直接债券还是基金或挂钩产品。若专为产品购汇，先查资格再换。</p></details>
+<button id="reset">重置本页输入</button>
+</section>
+<footer>独立试算工具 · 手动填价 · 不上传输入<br>刷新后重填，优惠与资格以银行确认结果为准</footer>
 </main>
+<style>select{color:var(--ink);width:100%;font:inherit;font-size:16px;background:white;border:1px solid var(--edge);border-radius:10px;padding:10px}</style>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
 const write = (id,t) => { byId(id).textContent=t; };
-const fields = ['amount','cmb','hsbc','ca','cb'];
-const defaults = ['50000','','','160','0'];
 const scale = 1000000000000n;
 const round = (a,b) => (2n*a+b)/(2n*b);
 const money = a => '¥'+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0');
@@ -121,46 +235,114 @@ function rate(id,label){
     v*=100n;
     if(v>=100n*scale && v<2000n*scale)v/=100n;
     else if(v<scale || v>=20n*scale)v=null;
-    if(v!==null)hint='¥'+(Number(v)/1e12).toFixed(12).replace(/0+$/,'').replace(/\.$/,'')+' / 美元';
+    if(v!==null)hint=(sample.has(id)?'23 日样例 ': '¥')+quoted(v)+' / 美元';
   }
   if(v===null && byId(id).value.trim())hint='请核对卖出价和单位';
   write(label,hint);
   return v;
 }
+const cash=n=>money(n<0n?-n:n);
+const show=(id,v)=>write(id,v===null?'—':money(v));
+const quoted=v=>Number((Number(v)/1e12).toFixed(10));
+const filled=id=>byId(id).value.trim()!=='';
+function dec(id,limit=100){
+ const v=parse(id,8);
+ const ok=v!==null && v<=BigInt(limit)*100000000n;
+ byId(id).setAttribute('aria-invalid',String(!ok&&filled(id)));
+ return ok?Number(v)/1e8:null;
+}
 function update(){
-  const usd=parse('amount',2),a=rate('cmb','ua'),b=rate('hsbc','ub'),x=parse('ca',2),y=parse('cb',2);
-  const values=[usd===0n?null:usd,a,b,x,y];
-  fields.forEach((id,i)=>byId(id).setAttribute('aria-invalid',String(values[i]===null && !!byId(id).value.trim())));
-  write('mode',sample.size?'含示例报价':'人民币 CNY');
-  write('heading','含费用总成本');
-  const cost=(r,f)=>usd && r!==null && f!==null ? round(usd*r,scale)+f : null;
-  const A=cost(a,x), B=cost(b,y);
-  write('pa',A===null?'—':money(A));
-  write('pb',B===null?'—':money(B));
-  if(A===null||B===null){
-    const error=values.findIndex((v,i)=>v===null && byId(fields[i]).value.trim());
-    const errors=['请输入大于 0 的美元金额','请核对招行卖出价','请核对汇丰卖出价','请核对招行费用','请核对汇丰费用'];
-    write('best',error>=0?errors[error]:!usd?'请输入美元金额':x===null||y===null?'请补全费用，无费用填 0':a===null && b===null?'输入两家报价，自动比价':a===null?'再填招行报价':'再填汇丰报价');
-    write('guide',[0,3,4].includes(error)?'金额和费用最多两位小数，费用不能为负数。':'可直接输入 6.72 或 672，系统会自动统一为每美元的人民币价格。');
-    return;
-  }
-  const delta=B-A;
-  write('best',delta===0n?'两家总成本相同':(delta>0n?'招行省 ':'汇丰省 ')+money(delta>0n?delta:-delta));
-  const target=a*usd+(x-y)*scale;
-  const lim=target>0n?Number(target)/Number(usd)/1e12:0;
-  write('guide',lim>0?'汇丰持平价约为 '+Number(lim.toFixed(7))+' 元/美元。'+(delta>0n?'先核实转账费用、到账时间及定存优惠。':'同等存款条件下，可省去跨行转美元。'):'汇丰另付费用已达到招行总成本，请确认费用单位。');
+ const u=parse('amount',2),a=rate('cmb','ua'),b=rate('hsbc','ub'),p=rate('premier','up'),x=parse('ca',2),y=parse('cb',2);
+ const useP=filled('premier'),h=useP?p:b;
+ if(useP && p!==null && b!==null && p>b)write('up','高于普通价，请核实');
+ if(!useP)write('up','留空按普通价算');
+ const fields={amount:u||null,cmb:a,hsbc:b,premier:p,ca:x,cb:y,capital:parse('capital',2)||null};
+ for(const [id,v] of Object.entries(fields))byId(id).setAttribute('aria-invalid',String(v===null&&filled(id)));
+ write('mode',sample.size?'含 23 日参考价':'人民币 CNY');
+ write('hb',useP?'汇丰卓越直购':'汇丰普通价直购');
+ const cost=(r,f)=>u && r!==null && f!==null?round(u*r,scale)+f:null;
+ const A=cost(a,x),B=cost(h,y),O=cost(b,y);
+ show('pa',A);show('pb',B);
+ write('ordinary',useP&&B!==null&&O!==null?'汇丰普通价含费 '+money(O)+' · 卓越'+(O>=B?'少付 ':'多付 ')+cash(O-B):'');
+ const both=A!==null&&B!==null;
+ if(!both){
+   write('best',!u?'请核对美元金额':x===null||y===null?'请填费用，免费填 0':!a&&!h?'输入两家报价，自动比价':!a?'请核对招行报价':useP?'请核对卓越报价':'再填汇丰报价');
+   write('guide','金额和费用最多两位小数。报价可按每 1 或 100 美元填写，须为人民币买入美元的价格。');
+ }else{
+   const delta=B-A;
+   write('best',delta===0n?'两家总成本相同':(delta>0n?'招行省 ':'汇丰省 ')+cash(delta));
+   const limit=a* u+(x-y)*scale;
+   const note=limit>0n?'汇丰持平价约 '+Number((Number(limit)/Number(u)/1e12).toFixed(7))+' 元/美元。':'请复核汇丰费用。';
+   write('guide',note+(delta>0n?'先把购汇款留在招行。问完 03 再核实跨行费用和到账时间。':'如果 03 的存款条件相同，可直接到 04 核实达标。'));
+ }
+ const m=dec('months',120),ra=dec('ra'),rb=dec('rb'),v=dec('value',20);
+ const f=n=>'¥'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const usd=Number(u)/100;
+ if(!both)write('net','请先填好 02 的两家报价。');
+ else if(!m||!v||ra===null||rb===null)write('net','请填两种年利率、期限及利息折算价。4.2% 填 4.2。');
+ else{
+   const interest=usd*m/1200;
+   const gap=Math.round((Number(B-A)+interest*(ra-rb)*v*100))/100;
+   write('net','两条路径的利息分别约为 '+(interest*ra).toFixed(2)+' 和 '+(interest*rb).toFixed(2)+' 美元。\n'+(gap===0?'计息后持平':(gap>0?'计息后招行转入':'计息后汇丰直购')+'约多得 '+f(gap))+'。请在 04 选择相应路径。');
+ }
+ const selected=byId('path').value;
+ const useA=selected==='auto'?(both&&A<B):selected==='cmb';
+ const C=selected==='auto'&&!both?null:useA?A:B;
+ const capital=fields.capital,trb=dec('trb',20);
+ const free=capital!==null&&capital>0n&&C!==null?capital-C:null;
+ const possible=free!==null&&free>=0n;
+ const name=useA?'招行转入':'汇丰直购';
+ let msg='';
+ if(free===null)msg='请先填本金和对应路径的报价。';
+ else if(free<0n)msg='购汇及费用还缺 '+cash(free)+'，请调整本金或购汇金额。';
+ else{
+   msg=name+' · 人民币余款 '+money(free)+'\n';
+   if(!trb)msg+='请填银行的考核折算价，不能用购汇价代替。';
+   else{
+     const total=free+round(u*parse('trb',8),100000000n),diff=total-50000000n;
+     msg+='当日折合 '+money(total)+'\n'+(diff===0n?'刚好 50 万，未留缓冲。':diff<0n?'距 50 万还差 '+cash(diff):'高出 50 万 '+money(diff));
+     msg+='\n折算价每跌 0.10 元，余额约少 '+f(usd*.1)+'。';
+   }
+ }
+ write('balance',msg);
+ const yr=dec('yuan'),rest=dec('rest'),first=dec('first'),next=dec('next'),future=dec('future',20);
+ if(possible&&future&&![yr,rest,first,next].includes(null)){
+   const cny=Number(capital)/100,full=cny*yr/200;
+   const mix=Number(free)/100*(1+rest/200)+usd*(1+(first+next)/400)*future-cny;
+   write('half',name+' · 半年净收益估算\n全人民币 '+f(full)+'\n美元加人民币余款 '+(mix<0?'−':'')+f(mix)+'\n混合方案约'+(mix>=full?'多':'少')+' '+f(mix-full));
+ }else write('half','请填以上 5 项，确保 02 报价和 04 本金有效。');
+ write('route',!possible||!trb?'先取得可用报价和考核价，确认首月日均再操作。':
+ free+round(u*parse('trb',8),100000000n)<50000000n?'当前模拟未达到门槛。先核实补足金额和时间。':
+ useA?'若确认达标和时效，购汇款与费用留在招行。购汇后把美元和人民币余款分别转入本人汇丰中国账户。':'若确认达标和优惠生效时间，先把人民币转入汇丰中国。再核对实际成交价，按报价购汇。');
 }
-for(const id of fields){
-  byId(id).addEventListener('focus',e=>e.target.select());
-  byId(id).addEventListener('input',()=>{sample.delete(id);update()});
+const inputs=[...document.querySelectorAll('input:not([type=checkbox])')];
+for(const el of inputs){
+ el.inputMode='decimal'; el.autocomplete='off'; if(el.maxLength<0)el.maxLength=18;
+ el.addEventListener('focus',()=>el.select());
+ el.addEventListener('input',()=>{sample.delete(el.id);update()});
 }
-function load(values,isExample){
-  fields.forEach((id,i)=>{byId(id).value=values[i]});
-  sample.clear();if(isExample){sample.add('cmb');sample.add('hsbc')}update();
+byId('path').onchange=update;
+byId('example').onclick=()=>{
+ byId('cmb').value='672.275';byId('hsbc').value='6.7352721';byId('premier').value='';
+ sample.add('cmb');sample.add('hsbc');update();
+};
+byId('fifty').onclick=()=>{byId('capital').value='500000';update()};
+byId('extra').onclick=()=>{byId('capital').value='510000';update()};
+byId('reset').onclick=()=>{
+ if(!confirm('清空本页所有报价和勾选，恢复默认金额？'))return;
+ for(const el of inputs)el.value=el.defaultValue;
+ for(const el of document.querySelectorAll('[type=checkbox]'))el.checked=false;
+ byId('path').value='auto';sample.clear();update();location.hash='start';
+};
+const links=[...document.querySelectorAll('nav a')];
+function position(){
+ let active=links[0];
+ for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<110)active=a;
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=links.at(-1);
+ for(const a of links)a.classList.toggle('on',a===active);
 }
-byId('reset').onclick=()=>load(defaults,false);
-byId('example').onclick=()=>load(['50000','672.30','6.7350','160','0'],true);
-update();
+window.addEventListener('scroll',position,{passive:true});
+window.addEventListener('pageshow',()=>{update();position()});
+update(); position();
 </script>
-</body>
-</html>
+</body></html>
