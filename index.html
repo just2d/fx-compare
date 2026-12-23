@@ -125,7 +125,7 @@ main section,details{scroll-margin-top:5px}
 <details><summary>出门前 · 证件、预约、转账限额</summary>
 <p>跟网点确认时间、地址、接待人及所需原件。备好身份证、护照、本人手机和招行 App。查人民币转账限额、剩余购汇额度和是否需到柜。额度不足，按实际可办金额试算。</p>
 <p>若须补件，先确认能否线上补、哪天需本人再来。若当天无法办理大陆账户，就不提前为本次开户购汇或转账。</p></details>
-<blockquote>我想办内地卓越和新加坡账户。按我现在的证件，今天达标后，能在境内免费办到哪一步？后面还要本人来或出境吗？</blockquote>
+<blockquote>只有护照、没有境外签证的情况下，今天内地卓越达标，能免费递交新加坡申请吗？后面还要到店或出境吗？</blockquote>
 <label class="pick" for="access">开户经理怎么答？</label>
 <select id="access"><option value="">待确认</option><option value="ok">申请条件和后续安排已确认可行</option><option value="later">只做转介、等日均或需再来</option><option value="block">证件不符、需出境或无法确认</option></select>
 <div id="opening" class="calc"></div>
@@ -183,7 +183,7 @@ main section,details{scroll-margin-top:5px}
 <div id="net" class="calc"></div>
 <div id="wireBox" hidden>
 <h3>招行仍占优，再核实跨行费用</h3>
-<p class="react"><b>问汇丰</b> → 要境内同名美元收款指引、入账费用。问“美元晚到会错过什么优惠或需要再跑一趟吗？”</p>
+<p class="react"><b>问汇丰</b> → 要境内同名美元收款指引、入账费用。问“美元晚到会错过什么优惠或需要再跑一趟吗？若晚到改变起息日，请按同一天重算利息。”</p>
 <p class="react"><b>问招行</b> → 确认转入汇丰中国能否足额到账、费用另付、手机还是柜台、限额、今天几点截止及预计到账日。将合计费用改回 <a href="#fx">02</a>，再看净差。</p>
 <label class="pick" for="wire">核实后，招行转账能办吗？</label>
 <select id="wire"><option value="">时间、费用或能否足额到账未明</option><option value="ok">费用已核实，能赶上或晚到无影响</option><option value="loss">晚到会损失额外奖励或增加费用</option><option value="no">无法转入或错过必须本人办的手续</option></select>
@@ -196,7 +196,7 @@ main section,details{scroll-margin-top:5px}
 <section id="fund" class="step panel">
 <div class="who"><span>04</span>回到开户客户经理 · 转账之前</div>
 <h2>换完美元，还差多少才能达标？</h2>
-<blockquote>按预计到账日和你们考核美元的折算价，这个组合首月日均能达标吗？差多少、什么时候能补？请指一下手机银行在哪里看。</blockquote>
+<blockquote>按预计到账日和考核折算价，首月日均能达标吗？最早哪天能按合格卓越办境外转介？还差多少、何时补足、手机上在哪看？</blockquote>
 <div class="grid int"><label>合计本金（元）<input id="capital" value="500000"></label><label>考核折算价（元/美元）<input id="trb" placeholder="请经理提供"></label></div>
 <div class="tools"><button id="fifty">试 50 万</button><button id="extra">试 51 万</button></div>
 <label class="fee" for="path">用哪条路径试算余款和达标金额</label>
@@ -213,10 +213,10 @@ main section,details{scroll-margin-top:5px}
 <label class="pick" for="confirmed">银行确认了所选方案的报价、到账日和卓越资格吗？</label>
 <select id="confirmed"><option value="">未确认，先试算</option><option value="yes">已确认实价、费用和达标时间</option><option value="wait">首月不足、还需补件或答复不清</option></select>
 <div class="calc" id="route"></div>
-<p class="react"><b>转完先对账</b> → 核对本人账户、到账币种、金额及卓越状态。若资金还在途中，留回单，请经理约下一次确认。若还在等书面答复，先不要把长期资金锁定。</p>
+<p class="react"><b>转完先对账</b> → 核对本人账户、到账币种、金额及卓越状态。若资金还在途中，留回单，请经理约下一次确认。</p>
 <details><summary>签定存之前再核对</summary>
 <p>核对普通存款名称、币种、额度、起息日、到期日、提前支取、续存方式。若先放人民币，确认节后再换是否仍算新资金、优惠何时截止。不要默认转入再转出也算新资金。</p>
-<p>请经理指出手机上日均查询入口和补足截止日。若海外账户未获批，转走资金是否有锁定期、月费或奖励追回？</p></details>
+<p>若海外账户未获批，转走资金是否有锁定期、月费或奖励追回？若提前退出代价高，先不锁长期存款。</p></details>
 </section>
 <section class="step panel" id="away">
 <div class="who"><span>05</span>开户客户经理 · 离店前</div>
@@ -226,10 +226,10 @@ main section,details{scroll-margin-top:5px}
 <p class="react"><b>已正式递交</b> → 留回执，确认补件入口、寄卡或领卡、激活和绑定方式。<b>仅转介或尚未达标</b> → 约定谁在何时核查并递交。若要再到店，约好日期。假日不预设境外当天处理。</p>
 <h3>香港 · 能否节后见证</h3>
 <blockquote>能先递交，元旦后再找律师见证吗？最晚哪天交，能远程办吗？</blockquote>
-<p class="react"><b>时间够</b> → 拿律师资质要求、模板、收费和撤回条款。若声称必须今天办，先确认超期后能否重申。<b>时间不够或费用没讲清</b> → 节后再办，确认不影响新加坡。</p>
+<p class="react"><b>时间够</b> → 拿律师资质要求、模板、收费和撤回条款。若有办理期限，先确认超期后能否重新申请。<b>时间不够或费用没讲清</b> → 节后再办，确认不影响新加坡。</p>
 <h3>三地免月费 · 美国要书面答复</h3>
 <blockquote>只维持内地合格卓越，港、新、美各由谁登记免月费，怎么确认生效？内地不达标后如何恢复？</blockquote>
-<p class="react">若经理能代做美国预审，先确认所需签证、是否构成正式申请，避免和自己网申重复。自行申请时核对英文姓名、地址、首份英文结单日期及卓越证明。请美方书面确认，新户期过后、美国当地条件未满足时，能否只凭内地达标持续免每月 50 美元。若只确认账户已关联，继续索要豁免依据和生效日。只有口头保证就先不按长期免费安排。若美方明确不免，先比较当地达标条件和持有成本，再决定是否申请美国。</p>
+<p class="react">若经理能代做美国预审，先确认所需签证、是否构成正式申请，避免和自己网申重复。自行申请时核对英文姓名、地址、首份英文结单日期及卓越证明。请美方书面确认，新户期过后、美国当地条件未满足时，能否只凭内地达标持续免每月 50 美元。若只确认已关联或口头承诺免费，索要豁免依据和生效日，暂不按长期免费安排。若美方明确不免，先比较当地达标条件和持有成本，再决定是否申请美国。</p>
 </section>
 <section id="end" class="step panel">
 <div class="who"><span>06</span>离店前与 12 月 25 日</div>
@@ -238,7 +238,7 @@ main section,details{scroll-margin-top:5px}
 <label class="check"><input type="checkbox">25 日先查在途资金，避免重复转账。若还没交易，刷新报价、复核优惠，不把假日到账当作保证。</label>
 <label class="check"><input type="checkbox">检查手机银行登录、转账限额、购汇和存款入口。</label>
 <label class="check"><input type="checkbox">核实哪些申请已正式递交、哪些还缺件。若境外拒批，先查内地降级费用和奖励追回，再决定是否留资。</label>
-<details><summary>节后再看 · 投资产品只带资料</summary><p>索要风险测评、产品代码及费率表。问清购汇资金适用范围、收益和本金保障、提前退出损失、卓越按本金还是市值计入、美债是直接债券还是基金或挂钩产品。若专为产品购汇，先查资格再换。</p></details>
+<details><summary>节后再看 · 投资产品只带资料</summary><p>索要产品代码、说明书及费率表。问清购汇资金适用范围、收益和本金保障、提前退出损失、卓越按本金还是市值计入、美债是直接债券还是基金或挂钩产品。若专为产品购汇，先查资格再换。</p></details>
 <button id="reset">重置本页输入</button>
 </section>
 <footer>独立试算工具 · 手动填价 · 不上传输入<br>刷新后重填，优惠与资格以银行确认结果为准</footer>
@@ -316,7 +316,7 @@ function update(){
  feedback('opening',{
    '':'先问清境内能否递交、是否收费、还需不需要到店。可以先比价。',
    ok:'让经理准备材料，确认达标后再递交。继续问报价。',
-   later:'请给最早递交日、缺件、后续是否要本人到场。能接受并确认安排后，选择“申请条件和后续安排已确认可行”。先不为赶进度调钱。',
+   later:'请给最早递交日、缺件、后续是否要本人到场。时间合适再选“申请条件和后续安排已确认可行”。先不为赶进度调钱。',
    block:'先问能否补件或改走官方远程渠道。若条件不符，先取书面要求，不为境外申请锁定资金。'
  }[access],access!=='ok');
  const m=dec('months',120),ra=dec('ra'),rb=dec('rb'),v=dec('value',20);
