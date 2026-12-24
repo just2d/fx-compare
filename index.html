@@ -117,7 +117,7 @@ input{scroll-margin-top:90px}#verified{font-size:13px;padding:4px 0}.tools a{pad
 main .step,main details,main h3{scroll-margin-top:6px} .tools button{margin:0} .short{background:#eef5ed;border:1px solid #d9e8df;padding:4px 12px} .short b{color:#075847} .short + .short{margin-left:6px} .calc{font-variant-numeric:tabular-nums} select{min-width:0;text-overflow:ellipsis} #quarter{border-top:1px solid var(--edge);margin-top:18px;padding-top:14px} #quarterResult{font-weight:600} </style></head>
 <body><main>
 <header><div><div class="eyebrow">12 / 24　·　到店手册</div><h1>汇丰开户现场指南</h1></div><a class="headlink" href="#fx">比价 ↓</a></header>
-<div class="tools"><a href="#cards">四卡年费与用途</a><a href="#quarter">三个月到期试算</a></div>
+<div class="tools"><a href="#cards">内地卡年费</a><a href="#quarter">三个月到期试算</a></div>
 <nav aria-label="办理阶段"><a href="#start" class="on">办卡</a><a href="#products">产品</a><a href="#fx">试算</a><a href="#fund">入金</a><a href="#away">境外</a><a href="#end">收尾</a></nav>
 <noscript>请开启 JavaScript 以便试算。</noscript>
 <section id="start" class="step panel">
@@ -129,15 +129,10 @@ main .step,main details,main h3{scroll-margin-top:6px} .tools button{margin:0} .
 <blockquote>今天办卓越借记卡和汇丰中国信用卡套卡。借记卡能现场领吗？信用卡能用平板递交、今天完成面签吗？</blockquote>
 <p class="react"><b>能办</b> → 确认银联钻石卡＋万事达世界之极卡，留申请编号、寄送地址和激活方式。信用卡需独立审批，获批后寄送。</p>
 <p class="react"><b>要等合格卓越</b> → 问系统哪天达标，能否先填表待核验，是否还需到店。<a href="https://creditcards.hsbc.com.cn/hfcoas/etb-1164/index" target="_blank" rel="noopener">网申</a>最多等 120 天，已提交就别重复申请。</p>
-<h3>签字前 · 年费和还款</h3>
+<h3 id="cards">签字前 · 年费和还款</h3>
 <blockquote>请给我首年、次年免年费的条款。美元卡能保留美元账单、从本行美元活期自动全额还款吗？</blockquote>
 <p class="react"><b>两张主卡合计年费 3,600 元</b> · 首次激活且首年年费产生日在 2026/12/10 至 2027/08/31 内可免。次年超出本期，没书面依据先按收费考虑，激活任一张前先核对。第二年起可按现行条款提前用 50 万积分兑换。<a href="https://www.hsbc.com.cn/credit-cards/products/premier-travel/" target="_blank" rel="noopener">看条款</a></p>
 <p class="react"><b>想用存量美元</b> → 不开“外币消费人民币入账”，核对美元自动扣款和余额不足时的处理。定存到期前另留还款资金。<a href="https://www.hsbc.com.cn/credit-cards/guide/repayment/" target="_blank" rel="noopener">还款指引</a></p>
-<details id="cards"><summary>四张卡怎么用 · 工资和日常支付要换吗？</summary>
-<p><b>先维持原安排。</b> 工资和日常默认支付不变。卓越走资产达标，先查原银行转出后是否影响客户等级、自动还款和费用。</p>
-<p><b>银联钻石</b> · 国内出行或确定能用的活动。<b>世界之极</b> · 境外网站、酒店或美元消费。两张共用上方套卡年费，不靠日常多刷免年费。</p>
-<p><b>香港蓝狮子</b> · <a href="https://www.hsbc.com.hk/zh-cn/help/faq/debit-cards/" target="_blank" rel="noopener">免卡年费</a>。当地同币余额足够时用于外币网购、旅行或取现。账户管理费另看。</p>
-<p><b>香港 Pulse</b> · 港币、人民币合资格消费。首两年免，之后<a href="https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf#page=3" target="_blank" rel="noopener">主卡标准年费 1,800 港元</a>。第三年收费前申请减免，未获确认就按全费评估是否保留。先算还款成本和实际奖励。</p></details>
 <h3>转账前 · 确认新资金怎么算</h3>
 <div class="row gap"><label for="capital">最终净投入（含费）</label><div class="money"><input id="capital" value="510000"><b>元</b></div></div>
 <blockquote id="roundtrip" style="scroll-margin-top:90px">先转人民币放活期，回家用 App 办，和今天柜台办差哪些优惠？若之后从招行另汇美元，计入卓越再转回部分人民币，新资金、礼遇和新加坡申请会受影响吗？</blockquote>
@@ -235,7 +230,7 @@ main .step,main details,main h3{scroll-margin-top:6px} .tools button{margin:0} .
 <label class="pick" for="strategy">用哪种情景判断是否换汇？</label>
 <select id="strategy"><option value="q">三个月 · 选结汇净额较高的一家</option><option value="half">半年 · 看续存和基金对比</option></select>
 <div class="calc" id="qHint"></div>
-<p class="react"><b>有真实美元开销</b> → 可留美元活期还美元账单，先扣除已有美元储备。香港、新加坡卡只扣当地余额。<b>转出本金</b> → 先补足境内卓越余额，核实用途、额度和到账时间。</p>
+<p class="react"><b>有真实美元开销</b> → 可留美元活期还美元账单。香港、新加坡卡只扣当地余额。<b>转出本金</b> → 先补足境内卓越余额，核实用途、额度和到账时间。</p>
 </div>
 <details id="compare"><summary>半年比较 · 人民币、基金、美元</summary>
 <p id="trial" class="sub"></p>
@@ -291,9 +286,9 @@ main .step,main details,main h3{scroll-margin-top:6px} .tools button{margin:0} .
 <h3>香港 · 能否节后见证</h3>
 <blockquote>能先递交，元旦后再找律师见证吗？最晚哪天交，能远程办吗？</blockquote>
 <p class="react"><b>时间够</b> → 拿律师资质要求、模板、收费和撤回条款。若有办理期限，先确认超期后能否重新申请。<b>时间不够或费用没讲清</b> → 节后再办，确认不影响新加坡。</p>
-<blockquote>请同时选银联和 Mastercard 蓝狮子借记卡。若只能选一张，能否先选蓝狮子，另一张之后补？</blockquote>
+<blockquote>请同时选银联和 Mastercard 蓝狮子借记卡，确认蓝狮子免卡年费。若只能选一张，能否先选蓝狮子，另一张之后补？</blockquote>
 <p class="react"><a href="https://www.hsbc.com.hk/zh-cn/debit-cards/products/mastercard-debit-card/" target="_blank" rel="noopener">蓝狮子</a>支持当地账户 12 种货币。确认收卡、密码函及激活方式。</p>
-<blockquote>先不勾选香港卓越信用卡。常住内地能否先申 Pulse？需要哪种收入证明、香港资产、还款账户？</blockquote>
+<blockquote>先不勾选香港卓越信用卡。常住内地能否先申 Pulse？需要哪种收入证明、香港资产、还款账户？Pulse 首两年免年费后，主卡每年 1,800 港元怎么减免？</blockquote>
 <p class="react"><a href="https://www.hsbc.com.hk/zh-cn/credit-cards/products/unionpay-dual-currency-diamond/" target="_blank" rel="noopener">Pulse</a>适合人民币、港币消费。若不受理，先拿借记卡。想改申卓越信用卡，再核实<a href="https://www.hsbc.com.hk/content/dam/hsbc/hk/tc/docs/credit-cards/applicants-important-notes-and-declarations.pdf" target="_blank" rel="noopener">首两个月 10 万港币要求</a>是否适用，不为申卡贸然调资。</p>
 <h3>三地免月费 · 美国要书面答复</h3>
 <blockquote>只维持内地合格卓越，港、新、美各由谁登记免月费，怎么确认生效？内地不达标后如何恢复？</blockquote>
@@ -576,7 +571,7 @@ for(const el of inputs){
  el.addEventListener('input',()=>{sample.delete(el.id);edited(el.id)});
 }
 for(const btn of document.querySelectorAll('[data-usd]'))btn.onclick=()=>{byId('amount').value=btn.dataset.usd;edited('amount')};
-document.querySelector('a[href="#cards"]').addEventListener('click',()=>byId('cards').open=true);
+
 function edited(id){
  if(id==='strategy'&&byId('strategy').value==='half')byId('compare').open=true;
  if(id!=='confirmed')byId('confirmed').value='';
